@@ -1,1 +1,35 @@
-<p>employee-list works!</p>
+<h1>Employees</h1>
+
+<div class="filters">
+  <label for="search">Search</label>
+  <input id="search" type="search" [formControl]="search" placeholder="Name or email" />
+
+  <label for="status">Status</label>
+  <select id="status" #statusSelect (change)="setStatus(statusSelect.value)">
+    <option value="all">All</option>
+    <option value="active">Active</option>
+    <option value="inactive">Inactive</option>
+  </select>
+
+  <button type="button" (click)="refresh()">Reload</button>
+</div>
+
+<div aria-live="polite">
+  @if (vm$ | async; as vm) {
+    @if (vm.status === 'loading') {
+      <p>Loading…</p>
+    } @else if (vm.status === 'error') {
+      <p role="alert">{{ vm.message }}</p>
+    } @else {
+      @if (vm.data.length === 0) {
+        <p>No employees found.</p>
+      } @else {
+        <ul>
+          @for (e of vm.data; track e.id) {
+            <li>{{ e.name }} — {{ e.email }} ({{ e.status }})</li>
+          }
+        </ul>
+      }
+    }
+  }
+</div>

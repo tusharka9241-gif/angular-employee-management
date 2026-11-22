@@ -13,3 +13,4 @@ export interface Employee {
 export type CreateEmployeeDto = Omit<Employee, 'id'>;
 export type UpdateEmployeeDto = Partial<CreateEmployeeDto>;
 export type EmployeeSummary = Pick<Employee, 'id' | 'name' | 'status'>;
+export type EmployeeStatusFilter = 'all' | EmployeeStatus;

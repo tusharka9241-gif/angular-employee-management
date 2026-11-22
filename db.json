@@ -1,0 +1,82 @@
+{
+    "employees": [
+        {
+            "id": 1,
+            "name": "Asha Patil",
+            "email": "asha.patil@example.com",
+            "departmentId": 1,
+            "salary": 72000,
+            "status": "active"
+        },
+        {
+            "id": 2,
+            "name": "Rohan Mehta",
+            "email": "rohan.mehta@example.com",
+            "departmentId": 1,
+            "salary": 65000,
+            "status": "active"
+        },
+        {
+            "id": 3,
+            "name": "Neha Kulkarni",
+            "email": "neha.kulkarni@example.com",
+            "departmentId": 2,
+            "salary": 58000,
+            "status": "inactive"
+        },
+        {
+            "id": 4,
+            "name": "Aman Sharma",
+            "email": "aman.sharma@example.com",
+            "departmentId": 2,
+            "salary": 61000,
+            "status": "active"
+        },
+        {
+            "id": 5,
+            "name": "Priya Joshi",
+            "email": "priya.joshi@example.com",
+            "departmentId": 1,
+            "salary": 80000,
+            "status": "active"
+        },
+        {
+            "id": 6,
+            "name": "Karan Desai",
+            "email": "karan.desai@example.com",
+            "departmentId": 3,
+            "salary": 54000,
+            "status": "inactive"
+        },
+        {
+            "id": 7,
+            "name": "Sneha Rao",
+            "email": "sneha.rao@example.com",
+            "departmentId": 3,
+            "salary": 67000,
+            "status": "active"
+        },
+        {
+            "id": 8,
+            "name": "Vikram Nair",
+            "email": "vikram.nair@example.com",
+            "departmentId": 2,
+            "salary": 59000,
+            "status": "active"
+        }
+    ],
+    "departments": [
+        {
+            "id": 1,
+            "name": "Engineering"
+        },
+        {
+            "id": 2,
+            "name": "HR"
+        },
+        {
+            "id": 3,
+            "name": "Finance"
+        }
+    ]
+}
