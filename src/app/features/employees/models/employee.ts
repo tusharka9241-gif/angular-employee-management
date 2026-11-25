@@ -7,6 +7,7 @@ export interface Employee {
   departmentId: number;
   salary: number;
   status: EmployeeStatus;
+  inactiveReason?: string;
 }
 
 // Derived types (using utility types)

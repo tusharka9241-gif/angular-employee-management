@@ -1,6 +1,13 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { EmployeeForm } from './employee-form';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
+
+await TestBed.configureTestingModule({
+  imports: [EmployeeForm],
+  providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+}).compileComponents();
 
 describe('EmployeeForm', () => {
   let component: EmployeeForm;

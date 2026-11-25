@@ -18,6 +18,7 @@ import { LoadState } from '../../../../core/models/load-state';
 import { Employee, EmployeeStatusFilter } from '../../models/employee';
 import { isEmployeeStatus } from '../../models/employee.mapper';
 import { EmployeeService } from '../../services/employee.service';
+import { RouterLink } from '@angular/router';
 
 const loading: LoadState<Employee[]> = { status: 'loading' };
 const failed: LoadState<Employee[]> = {
@@ -27,7 +28,7 @@ const failed: LoadState<Employee[]> = {
 
 @Component({
   selector: 'app-employee-list',
-  imports: [ReactiveFormsModule, AsyncPipe],
+  imports: [ReactiveFormsModule, AsyncPipe, RouterLink],
   templateUrl: './employee-list.html',
   styleUrl: './employee-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

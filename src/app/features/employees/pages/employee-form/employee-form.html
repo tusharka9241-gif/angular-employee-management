@@ -1,1 +1,87 @@
-<p>employee-form works!</p>
+<h1>{{ isEdit ? 'Edit employee' : 'Add employee' }}</h1>
+
+@if (loadError(); as message) {
+<p role="alert">{{ message }}</p>
+<a routerLink="/employees">Back to list</a>
+} @else if (loading()) {
+<p role="status">Loading…</p>
+} @else {
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="field">
+        <label for="name">Name</label>
+        <input id="name" type="text" formControlName="name" aria-required="true"
+            [attr.aria-invalid]="error('name', 'Name') ? 'true' : null"
+            [attr.aria-describedby]="error('name', 'Name') ? 'name-error' : null" />
+        @if (error('name', 'Name'); as message) {
+        <p class="error" id="name-error">{{ message }}</p>
+        }
+    </div>
+
+    <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" aria-required="true"
+            [attr.aria-invalid]="error('email', 'Email') ? 'true' : null"
+            [attr.aria-describedby]="error('email', 'Email') ? 'email-error' : null" />
+        @if (error('email', 'Email'); as message) {
+        <p class="error" id="email-error">{{ message }}</p>
+        }
+    </div>
+
+    <div class="field">
+        <label for="departmentId">Department</label>
+        <select id="departmentId" formControlName="departmentId" aria-required="true"
+            [attr.aria-invalid]="error('departmentId', 'Department') ? 'true' : null"
+            [attr.aria-describedby]="error('departmentId', 'Department') ? 'department-error' : null">
+            <option [ngValue]="null">Select department</option>
+            @for (d of departments(); track d.id) {
+            <option [ngValue]="d.id">{{ d.name }}</option>
+            }
+        </select>
+        @if (departmentsError()) {
+        <p class="error" role="alert">Could not load departments. Is the API running?</p>
+        }
+        @if (error('departmentId', 'Department'); as message) {
+        <p class="error" id="department-error">{{ message }}</p>
+        }
+    </div>
+
+    <div class="field">
+        <label for="salary">Salary</label>
+        <input id="salary" type="number" formControlName="salary" aria-required="true"
+            [attr.aria-invalid]="error('salary', 'Salary') || salaryRuleMessage() ? 'true' : null"
+            [attr.aria-describedby]="
+          (error('salary', 'Salary') ?? salaryRuleMessage()) ? 'salary-error' : null
+        " />
+        @if (error('salary', 'Salary') ?? salaryRuleMessage(); as message) {
+        <p class="error" id="salary-error">{{ message }}</p>
+        }
+    </div>
+
+    <div class="field">
+        <label for="status">Status</label>
+        <select id="status" formControlName="status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+        </select>
+    </div>
+
+    @if (form.controls.status.value === 'inactive') {
+    <div class="field">
+        <label for="inactiveReason">Reason for inactivity</label>
+        <textarea id="inactiveReason" rows="3" formControlName="inactiveReason" aria-required="true"
+            [attr.aria-invalid]="error('inactiveReason', 'Reason') ? 'true' : null"
+            [attr.aria-describedby]="error('inactiveReason', 'Reason') ? 'reason-error' : null"></textarea>
+        @if (error('inactiveReason', 'Reason'); as message) {
+        <p class="error" id="reason-error">{{ message }}</p>
+        }
+    </div>
+    }
+
+    @if (saveError(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+    }
+
+    <button type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Save' }}</button>
+    <a routerLink="/employees">Cancel</a>
+</form>
+}
