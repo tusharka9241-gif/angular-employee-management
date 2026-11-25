@@ -4,7 +4,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { errorMessage } from '../../../../shared/validators/validation-messages';
-import { notBlank, strictEmail } from '../../../../shared/validators/text.validators';
+import { notBlank, strictEmail, trimmedMinLength  } from '../../../../shared/validators/text.validators';
 import { Department } from '../../../departments/models/department';
 import { DepartmentService } from '../../../departments/services/department.service';
 import { DEPARTMENT_MIN_SALARY } from '../../models/department-rules';
@@ -56,7 +56,7 @@ export class EmployeeForm {
       name: this.fb.control('', [
         Validators.required,
         notBlank,
-        Validators.minLength(2),
+        trimmedMinLength(2),
         Validators.maxLength(60),
       ]),
       email: this.fb.control('', [Validators.required, strictEmail]),
