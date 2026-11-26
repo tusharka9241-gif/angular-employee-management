@@ -1,19 +1,19 @@
 .field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    margin-bottom: 1rem;
-    max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  max-width: 24rem;
 }
 
 .error {
-    color: #b00020;
-    margin: 0;
-    font-size: 0.875rem;
+  color: #b00020;
+  margin: 0;
+  font-size: 0.875rem;
 }
 
 input[aria-invalid='true'],
 select[aria-invalid='true'],
 textarea[aria-invalid='true'] {
-    border: 1px solid #b00020;
+  border: 1px solid #b00020;
 }

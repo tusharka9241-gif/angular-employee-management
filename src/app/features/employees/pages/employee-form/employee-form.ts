@@ -4,13 +4,18 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { errorMessage } from '../../../../shared/validators/validation-messages';
-import { notBlank, strictEmail, trimmedMinLength  } from '../../../../shared/validators/text.validators';
+import {
+  notBlank,
+  strictEmail,
+  trimmedMinLength,
+} from '../../../../shared/validators/text.validators';
 import { Department } from '../../../departments/models/department';
 import { DepartmentService } from '../../../departments/services/department.service';
 import { DEPARTMENT_MIN_SALARY } from '../../models/department-rules';
 import { CreateEmployeeDto, EmployeeStatus } from '../../models/employee';
 import { EmployeeService } from '../../services/employee.service';
 import { salaryMeetsMinimum } from '../../validators/salary-meets-minimum.validator';
+import { toApiError } from '../../../../core/errors/to-api-error';
 
 type FieldName = 'name' | 'email' | 'departmentId' | 'salary' | 'status' | 'inactiveReason';
 
@@ -130,8 +135,8 @@ export class EmployeeForm {
       next: () => {
         void this.router.navigate(['/employees']);
       },
-      error: () => {
-        this.saveError.set('Could not save the employee. Please try again.');
+      error: (error: unknown) => {
+        this.saveError.set(toApiError(error).message);
         this.saving.set(false);
       },
     });
@@ -152,8 +157,8 @@ export class EmployeeForm {
           this.syncInactiveReason(employee.status);
           this.loading.set(false);
         },
-        error: () => {
-          this.loadError.set('Could not load this employee.');
+        error: (error: unknown) => {
+          this.loadError.set(toApiError(error).message);
           this.loading.set(false);
         },
       });

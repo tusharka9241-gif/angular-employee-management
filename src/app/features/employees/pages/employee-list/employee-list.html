@@ -16,25 +16,32 @@
   <button type="button" (click)="refresh()">Reload</button>
 </div>
 
+@if (deleteError(); as message) {
+  <p role="alert">{{ message }}</p>
+}
+
 <div aria-live="polite">
   @if (vm$ | async; as vm) {
-  @if (vm.status === 'loading') {
-  <p>Loading…</p>
-  } @else if (vm.status === 'error') {
-  <p role="alert">{{ vm.message }}</p>
-  } @else {
-  @if (vm.data.length === 0) {
-  <p>No employees found.</p>
-  } @else {
-  <ul>
-    @for (e of vm.data; track e.id) {
-    <li>
-      {{ e.name }} — {{ e.email }} ({{ e.status }})
-      <a [routerLink]="['/employees', e.id, 'edit']">Edit</a>
-    </li>
+    @if (vm.status === 'loading') {
+      <p>Loading…</p>
+    } @else if (vm.status === 'error') {
+      <p role="alert">{{ vm.message }}</p>
+    } @else {
+      @if (vm.data.length === 0) {
+        <p>No employees found.</p>
+      } @else {
+        <ul>
+          @for (e of vm.data; track e.id) {
+            <li>
+              {{ e.name }} — {{ e.email }} ({{ e.status }})
+              <a [routerLink]="['/employees', e.id, 'edit']">Edit</a>
+              <button type="button" (click)="remove(e)" [disabled]="deletingId() === e.id">
+                {{ deletingId() === e.id ? 'Deleting…' : 'Delete' }}
+              </button>
+            </li>
+          }
+        </ul>
+      }
     }
-  </ul>
-  }
-  }
   }
 </div>
