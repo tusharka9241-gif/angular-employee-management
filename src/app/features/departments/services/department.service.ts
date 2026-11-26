@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { environment } from '../../../../environments/environment';
+import { API_BASE_URL } from '../../../core/config/api-config';
 import { Department } from '../models/department';
 
 @Injectable({
@@ -9,8 +9,9 @@ import { Department } from '../models/department';
 })
 export class DepartmentService {
   private readonly http = inject(HttpClient);
+  private readonly baseUrl = `${inject(API_BASE_URL)}/departments`;
 
   getAll(): Observable<Department[]> {
-    return this.http.get<Department[]>(`${environment.apiUrl}/departments`);
+    return this.http.get<Department[]>(this.baseUrl);
   }
 }

@@ -1,5 +1,11 @@
 import { Employee } from './employee';
-import { filterByStatus, isEmployee, parseEmployees, toEmployee } from './employee.mapper';
+import {
+  filterByStatus,
+  isEmployee,
+  parseEmployees,
+  toEmployee,
+  toEmployees,
+} from './employee.mapper';
 
 const valid: Employee = {
   id: 1,
@@ -65,5 +71,26 @@ describe('parseEmployees', () => {
 
   it('throws when the shape is wrong', () => {
     expect(() => parseEmployees('[{"id":1}]')).toThrow();
+  });
+});
+
+describe('inactiveReason and toEmployees', () => {
+  it('accepts an inactive employee with a reason', () => {
+    const inactive: Employee = { ...valid, status: 'inactive', inactiveReason: 'On leave' };
+    expect(isEmployee(inactive)).toBe(true);
+    expect(toEmployee(inactive)).toEqual(inactive);
+  });
+
+  it('rejects a reason that is not text', () => {
+    expect(isEmployee({ ...valid, inactiveReason: 5 })).toBe(false);
+  });
+
+  it('toEmployees accepts a list of valid employees', () => {
+    expect(toEmployees([valid])).toEqual([valid]);
+  });
+
+  it('toEmployees rejects non-arrays and bad items', () => {
+    expect(() => toEmployees({})).toThrow();
+    expect(() => toEmployees([{ id: 1 }])).toThrow();
   });
 });

@@ -1,6 +1,7 @@
 import { Employee, EmployeeStatus } from './employee';
 
 const isFiniteNumber = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const isOptionalString = (v: unknown): boolean => v === undefined || typeof v === 'string';
 
 export function isEmployeeStatus(value: unknown): value is EmployeeStatus {
   return value === 'active' || value === 'inactive';
@@ -15,7 +16,8 @@ export function isEmployee(value: unknown): value is Employee {
     typeof v['email'] === 'string' &&
     isFiniteNumber(v['departmentId']) &&
     isFiniteNumber(v['salary']) &&
-    isEmployeeStatus(v['status'])
+    isEmployeeStatus(v['status']) &&
+    isOptionalString(v['inactiveReason'])
   );
 }
 
@@ -29,7 +31,13 @@ export function toEmployee(raw: unknown): Employee {
     departmentId: raw.departmentId,
     salary: raw.salary,
     status: raw.status,
+    ...(raw.inactiveReason !== undefined ? { inactiveReason: raw.inactiveReason } : {}),
   };
+}
+
+export function toEmployees(value: unknown): Employee[] {
+  if (!Array.isArray(value)) throw new TypeError('Expected an array of employees');
+  return value.map((item: unknown) => toEmployee(item));
 }
 
 export function filterByStatus(list: readonly Employee[], status: EmployeeStatus): Employee[] {
