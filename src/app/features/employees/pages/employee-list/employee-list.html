@@ -4,10 +4,11 @@
 
 <div class="filters">
   <label for="search">Search</label>
-  <input id="search" type="search" [formControl]="search" placeholder="Name or email" />
+  <input id="search" type="search" #searchInput [value]="store.search()" (input)="store.setSearch(searchInput.value)"
+    placeholder="Name or email" />
 
   <label for="status">Status</label>
-  <select id="status" #statusSelect (change)="setStatus(statusSelect.value)">
+  <select id="status" #statusSelect [value]="store.status()" (change)="store.setStatus(statusSelect.value)">
     <option value="all">All</option>
     <option value="active">Active</option>
     <option value="inactive">Inactive</option>
@@ -17,31 +18,32 @@
 </div>
 
 @if (deleteError(); as message) {
-  <p role="alert">{{ message }}</p>
+<p role="alert">{{ message }}</p>
 }
 
 <div aria-live="polite">
-  @if (vm$ | async; as vm) {
-    @if (vm.status === 'loading') {
-      <p>Loading…</p>
-    } @else if (vm.status === 'error') {
-      <p role="alert">{{ vm.message }}</p>
-    } @else {
-      @if (vm.data.length === 0) {
-        <p>No employees found.</p>
-      } @else {
-        <ul>
-          @for (e of vm.data; track e.id) {
-            <li>
-              {{ e.name }} — {{ e.email }} ({{ e.status }})
-              <a [routerLink]="['/employees', e.id, 'edit']">Edit</a>
-              <button type="button" (click)="remove(e)" [disabled]="deletingId() === e.id">
-                {{ deletingId() === e.id ? 'Deleting…' : 'Delete' }}
-              </button>
-            </li>
-          }
-        </ul>
-      }
+  @if (store.state(); as vm) {
+  @if (vm.status === 'loading') {
+  <p>Loading…</p>
+  } @else if (vm.status === 'error') {
+  <p role="alert">{{ vm.message }}</p>
+  } @else {
+  @if (vm.data.length === 0) {
+  <p>No employees found.</p>
+  } @else {
+  <p>Showing {{ store.count() }} employee(s)</p>
+  <ul>
+    @for (e of vm.data; track e.id) {
+    <li>
+      {{ e.name }} — {{ e.email }} ({{ e.status }})
+      <a [routerLink]="['/employees', e.id, 'edit']">Edit</a>
+      <button type="button" (click)="remove(e)" [disabled]="deletingId() !== null">
+        {{ deletingId() === e.id ? 'Deleting…' : 'Delete' }}
+      </button>
+    </li>
     }
+  </ul>
+  }
+  }
   }
 </div>
