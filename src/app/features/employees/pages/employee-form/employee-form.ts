@@ -135,7 +135,7 @@ export class EmployeeForm {
 
     request$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => {
-      this.store.reload();
+        this.store.reload();
         void this.router.navigate(['/employees']);
       },
       error: (error: unknown) => {

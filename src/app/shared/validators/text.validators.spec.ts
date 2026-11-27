@@ -1,5 +1,5 @@
 import { FormControl, Validators } from '@angular/forms';
-import { notBlank, strictEmail, trimmedMinLength  } from './text.validators';
+import { notBlank, strictEmail, trimmedMinLength } from './text.validators';
 import { errorMessage } from './validation-messages';
 
 describe('notBlank', () => {
@@ -34,7 +34,9 @@ describe('errorMessage', () => {
     expect(errorMessage(new FormControl('ok', Validators.required), 'Name')).toBeNull();
   });
   it('explains a required error', () => {
-    expect(errorMessage(new FormControl('', Validators.required), 'Name')).toBe('Name is required.');
+    expect(errorMessage(new FormControl('', Validators.required), 'Name')).toBe(
+      'Name is required.',
+    );
   });
   it('explains a minlength error', () => {
     expect(errorMessage(new FormControl('a', Validators.minLength(2)), 'Name')).toBe(
