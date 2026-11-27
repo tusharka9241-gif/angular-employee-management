@@ -16,6 +16,7 @@ import { CreateEmployeeDto, EmployeeStatus } from '../../models/employee';
 import { EmployeeService } from '../../services/employee.service';
 import { salaryMeetsMinimum } from '../../validators/salary-meets-minimum.validator';
 import { toApiError } from '../../../../core/errors/to-api-error';
+import { EmployeeStore } from '../../store/employee.store';
 
 type FieldName = 'name' | 'email' | 'departmentId' | 'salary' | 'status' | 'inactiveReason';
 
@@ -33,6 +34,7 @@ export class EmployeeForm {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly store = inject(EmployeeStore);
 
   private readonly idParam = this.route.snapshot.paramMap.get('id');
   protected readonly employeeId = this.idParam === null ? null : Number(this.idParam);
@@ -133,6 +135,7 @@ export class EmployeeForm {
 
     request$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => {
+      this.store.reload();
         void this.router.navigate(['/employees']);
       },
       error: (error: unknown) => {
