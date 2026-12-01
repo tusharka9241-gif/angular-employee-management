@@ -1,5 +1,5 @@
 <ul>
-  @for (e of employees(); track e) {
+  @for (e of employees(); track e.id) {
     <li [class.selected]="e.id === selectedId()">
       <strong>{{ e.name }}</strong>
       <span>{{ e.email }}</span>
