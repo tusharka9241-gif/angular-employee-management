@@ -1,8 +1,7 @@
 import { Routes } from '@angular/router';
 import { authMatchGuard } from './core/guards/auth.guard';
 
-const statusPage = () =>
-  import('./features/status/status-page/status-page').then((m) => m.StatusPage);
+const statusPage = () => import('./features/status/status-page/status-page').then((m) => m.StatusPage);
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'employees' },
@@ -22,6 +21,12 @@ export const routes: Routes = [
     canMatch: [authMatchGuard],
     loadChildren: () =>
       import('./features/departments/departments.routes').then((m) => m.DEPARTMENT_ROUTES),
+  },
+  {
+    path: 'lab',
+    title: 'Performance lab',
+    canMatch: [authMatchGuard],
+    loadComponent: () => import('./features/lab/lab-page').then((m) => m.LabPage),
   },
   {
     path: 'forbidden',

@@ -1,0 +1,10 @@
+<ul>
+  @for (e of employees(); track e) {
+    <li [class.selected]="e.id === selectedId()">
+      <strong>{{ e.name }}</strong>
+      <span>{{ e.email }}</span>
+      <span>{{ e.status }}</span>
+      <span>{{ band(e) }}</span>
+    </li>
+  }
+</ul>

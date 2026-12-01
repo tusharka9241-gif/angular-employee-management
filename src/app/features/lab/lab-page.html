@@ -1,0 +1,69 @@
+<h1>Performance lab</h1>
+<p>Training tool for Day 8. It measures the list below and is not part of the product.</p>
+
+<section class="controls">
+  <label for="rows">Rows</label>
+  <select id="rows" #rowsSelect [value]="rowCount()" (change)="setRowCount(rowsSelect.value)" [disabled]="running()">
+    <option value="500">500</option>
+    <option value="2000">2000</option>
+    <option value="5000">5000</option>
+    <option value="10000">10000</option>
+  </select>
+
+  <label for="version">Version label</label>
+  <input id="version" #versionInput [value]="version()" (input)="version.set(versionInput.value)" />
+</section>
+
+<section class="actions">
+  <button type="button" (click)="refreshData()" [disabled]="running()">Refresh data</button>
+  <button type="button" (click)="extraTick()" [disabled]="running()">One extra tick</button>
+  <button type="button" (click)="selectNext()" [disabled]="running()">Select next row</button>
+  <button type="button" (click)="runClock()" [disabled]="running()">Run clock (3 s)</button>
+</section>
+
+<p role="status">
+  Ticks: {{ ticks() }} · Clock: {{ now() | date: 'HH:mm:ss.SSS' }}
+  @if (running()) {
+    · Measuring…
+  }
+</p>
+
+<div #listHost class="list-host">
+  <app-perf-list [employees]="employees()" [selectedId]="selectedId()" />
+</div>
+
+<h2>Results</h2>
+<div class="actions">
+  <button type="button" (click)="copyResults()" [disabled]="results().length === 0">Copy as Markdown</button>
+  <button type="button" (click)="clearResults()">Clear</button>
+</div>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Version</th>
+      <th>Scenario</th>
+      <th>Rows</th>
+      <th>Time (ms)</th>
+      <th>Expensive calls</th>
+      <th>DOM nodes added</th>
+      <th>DOM nodes removed</th>
+      <th>Clock ticks</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (r of results(); track r.run) {
+      <tr>
+        <td>{{ r.run }}</td>
+        <td>{{ r.version }}</td>
+        <td>{{ r.scenario }}</td>
+        <td>{{ r.rows }}</td>
+        <td>{{ r.ms }}</td>
+        <td>{{ r.calls }}</td>
+        <td>{{ r.added }}</td>
+        <td>{{ r.removed }}</td>
+        <td>{{ r.clockTicks || '—' }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
