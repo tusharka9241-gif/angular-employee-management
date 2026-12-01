@@ -1,1 +1,21 @@
-<p>employee-detail works!</p>
+@if (employee; as e) {
+  <h1>{{ e.name }}</h1>
+  <dl>
+    <dt>Email</dt>
+    <dd>{{ e.email }}</dd>
+    <dt>Department ID</dt>
+    <dd>{{ e.departmentId }}</dd>
+    <dt>Salary</dt>
+    <dd>{{ e.salary }}</dd>
+    <dt>Status</dt>
+    <dd>{{ e.status }}</dd>
+    @if (e.inactiveReason) {
+      <dt>Reason</dt>
+      <dd>{{ e.inactiveReason }}</dd>
+    }
+  </dl>
+  @if (auth.isAdmin()) {
+    <a [routerLink]="['/employees', e.id, 'edit']">Edit</a>
+  }
+}
+<a routerLink="/employees">Back to list</a>

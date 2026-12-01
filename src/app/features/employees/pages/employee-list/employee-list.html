@@ -1,6 +1,8 @@
 <h1>Employees</h1>
 
-<a routerLink="/employees/new">Add employee</a>
+@if (auth.isAdmin()) {
+  <a routerLink="/employees/new">Add employee</a>
+}
 
 <div class="filters">
   <label for="search">Search</label>
@@ -46,11 +48,15 @@
         <ul>
           @for (e of vm.data; track e.id) {
             <li>
-              {{ e.name }} — {{ e.email }} ({{ e.status }})
-              <a [routerLink]="['/employees', e.id, 'edit']">Edit</a>
-              <button type="button" (click)="remove(e)" [disabled]="deletingId() !== null">
-                {{ deletingId() === e.id ? 'Deleting…' : 'Delete' }}
-              </button>
+              <a [routerLink]="['/employees', e.id]">{{ e.name }}</a> — {{ e.email }} ({{
+                e.status
+              }})
+              @if (auth.isAdmin()) {
+                <a [routerLink]="['/employees', e.id, 'edit']">Edit</a>
+                <button type="button" (click)="remove(e)" [disabled]="deletingId() !== null">
+                  {{ deletingId() === e.id ? 'Deleting…' : 'Delete' }}
+                </button>
+              }
             </li>
           }
         </ul>

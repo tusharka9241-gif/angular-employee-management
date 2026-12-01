@@ -5,6 +5,7 @@ import { toApiError } from '../../../../core/errors/to-api-error';
 import { Employee } from '../../models/employee';
 import { EmployeeService } from '../../services/employee.service';
 import { EmployeeStore } from '../../store/employee.store';
+import { AuthService } from '../../../../core/services/auth.service';
 
 @Component({
   selector: 'app-employee-list',
@@ -15,6 +16,7 @@ import { EmployeeStore } from '../../store/employee.store';
 })
 export class EmployeeList {
   protected readonly store = inject(EmployeeStore);
+  protected readonly auth = inject(AuthService);
   private readonly service = inject(EmployeeService);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -27,6 +29,7 @@ export class EmployeeList {
   }
 
   protected remove(employee: Employee): void {
+    if (!this.auth.isAdmin()) return;
     if (this.deletingId() !== null) return;
     if (!window.confirm(`Delete ${employee.name}?`)) return;
 
