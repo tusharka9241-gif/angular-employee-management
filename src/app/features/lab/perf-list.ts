@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { Employee } from '../employees/models/employee';
 import { salaryBand } from './lab-data';
 
@@ -22,7 +22,14 @@ export class PerfList {
   readonly employees = input.required<Employee[]>();
   readonly selectedId = input<number | null>(null);
 
-  protected band(employee: Employee): string {
-    return salaryBand(employee.salary);
-  }
+   // Runs once per data change, not once per tick or per selection.
+  protected readonly rows = computed(() =>
+    this.employees().map((e) => ({
+      id: e.id,
+      name: e.name,
+      email: e.email,
+      status: e.status,
+      band: salaryBand(e.salary),
+    })),
+  );
 }
