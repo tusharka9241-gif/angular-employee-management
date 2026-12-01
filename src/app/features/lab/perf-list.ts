@@ -16,13 +16,13 @@ import { salaryBand } from './lab-data';
       background: #fff3cd;
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PerfList {
   readonly employees = input.required<Employee[]>();
   readonly selectedId = input<number | null>(null);
 
-   // Runs once per data change, not once per tick or per selection.
+  // Runs once per data change, not once per tick or per selection.
   protected readonly rows = computed(() =>
     this.employees().map((e) => ({
       id: e.id,

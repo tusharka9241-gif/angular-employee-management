@@ -3,7 +3,13 @@
 
 <section class="controls">
   <label for="rows">Rows</label>
-  <select id="rows" #rowsSelect [value]="rowCount()" (change)="setRowCount(rowsSelect.value)" [disabled]="running()">
+  <select
+    id="rows"
+    #rowsSelect
+    [value]="rowCount()"
+    (change)="setRowCount(rowsSelect.value)"
+    [disabled]="running()"
+  >
     <option value="500">500</option>
     <option value="2000">2000</option>
     <option value="5000">5000</option>
@@ -34,7 +40,9 @@
 
 <h2>Results</h2>
 <div class="actions">
-  <button type="button" (click)="copyResults()" [disabled]="results().length === 0">Copy as Markdown</button>
+  <button type="button" (click)="copyResults()" [disabled]="results().length === 0">
+    Copy as Markdown
+  </button>
   <button type="button" (click)="clearResults()">Clear</button>
 </div>
 <table>
