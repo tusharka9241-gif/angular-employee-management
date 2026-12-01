@@ -16,7 +16,7 @@ import { salaryBand } from './lab-data';
       background: #fff3cd;
     }
   `,
-  changeDetection: ChangeDetectionStrategy.Default,
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PerfList {
   readonly employees = input.required<Employee[]>();
