@@ -1,21 +1,10 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { map, Observable, OperatorFunction } from 'rxjs';
+import { Observable } from 'rxjs';
 import { API_BASE_URL } from '../../../core/config/api-config';
-import { InvalidResponseError } from '../../../core/errors/invalid-response.error';
+import { validated } from '../../../core/http/validated';
 import { CreateEmployeeDto, Employee, EmployeeStatusFilter } from '../models/employee';
 import { toEmployee, toEmployees } from '../models/employee.mapper';
-
-// Checks what the server sent. A bad shape becomes one clear error type.
-function validated<T>(parse: (value: unknown) => T): OperatorFunction<unknown, T> {
-  return map((value: unknown): T => {
-    try {
-      return parse(value);
-    } catch {
-      throw new InvalidResponseError();
-    }
-  });
-}
 
 @Injectable({
   providedIn: 'root',
