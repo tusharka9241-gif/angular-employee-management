@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'; import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
@@ -36,6 +35,7 @@ export class EmployeeForm implements HasUnsavedChanges {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly store = inject(EmployeeStore);
 
   // On the edit page the resolver has already loaded the employee before this component exists.
@@ -84,6 +84,13 @@ export class EmployeeForm implements HasUnsavedChanges {
   );
 
   constructor() {
+    // Also warn when the browser tab is closed or reloaded with unsaved changes.
+    const warnBeforeUnload = (event: BeforeUnloadEvent): void => {
+      if (this.hasUnsavedChanges()) event.preventDefault();
+    };
+    window.addEventListener('beforeunload', warnBeforeUnload);
+    this.destroyRef.onDestroy(() => window.removeEventListener('beforeunload', warnBeforeUnload));
+
     this.form.controls.status.valueChanges
       .pipe(takeUntilDestroyed())
       .subscribe((status) => this.syncInactiveReason(status));
@@ -95,7 +102,8 @@ export class EmployeeForm implements HasUnsavedChanges {
   }
 
   hasUnsavedChanges(): boolean {
-    return this.form.dirty && !this.saved;
+    // A save that is still running also counts: leaving now would drop its result.
+    return !this.saved && (this.form.dirty || this.saving());
   }
 
   protected error(name: FieldName, label: string): string | null {
@@ -120,6 +128,7 @@ export class EmployeeForm implements HasUnsavedChanges {
 
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      this.focusFirstProblem();
       return;
     }
 
@@ -168,6 +177,17 @@ export class EmployeeForm implements HasUnsavedChanges {
       reason.disable();
     }
   }
+
+  // Moves focus to the first field that needs attention, so keyboard and screen-reader users
+  // land on the problem instead of staying on the Save button.
+  private focusFirstProblem(): void {
+    const controls = this.form.controls;
+    const order: FieldName[] = ['name', 'email', 'departmentId', 'salary', 'status', 'inactiveReason'];
+    const target =
+      order.find((name) => controls[name].invalid) ?? (this.form.errors ? 'salary' : null);
+    if (target) this.host.nativeElement.querySelector<HTMLElement>(`#${target}`)?.focus();
+  }
+
   // The employee IS saved, but the list did not open. A new employee exists already, so keep Save
   // disabled to avoid a duplicate. An edit can safely be saved again (PUT).
   private afterSaveWithoutNavigation(): void {
