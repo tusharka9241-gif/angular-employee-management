@@ -1,19 +1,14 @@
 <header>
   @if (auth.isLoggedIn()) {
     <nav aria-label="Main">
-      <a routerLink="/employees" routerLinkActive="active" ariaCurrentWhenActive="page"
-        >Employees</a
-      >
-      <a routerLink="/departments" routerLinkActive="active" ariaCurrentWhenActive="page"
-        >Departments</a
-      >
+      <a routerLink="/employees" routerLinkActive="active" ariaCurrentWhenActive="page">Employees</a>
+      <a routerLink="/departments" routerLinkActive="active" ariaCurrentWhenActive="page">Departments</a>
     </nav>
   }
 
   <div class="session">
-    @if (navigating()) {
-      <span role="status">Loading…</span>
-    }
+    <!-- Always in the page, so screen readers reliably announce when its text changes. -->
+    <span role="status">{{ navigating() ? 'Loading…' : '' }}</span>
     @if (auth.role(); as role) {
       <span>Signed in as {{ role }}</span>
       <button type="button" (click)="signOut()">Sign out</button>
