@@ -1,3 +1,21 @@
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: #fff;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
 main {
   padding: 1rem;
+}
+
+// The main region is only focused by code (tabindex -1), so it needs no visible outline.
+main:focus {
+  outline: none;
 }
