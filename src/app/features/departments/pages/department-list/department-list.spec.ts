@@ -4,8 +4,6 @@ import { DepartmentList } from './department-list';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 
-providers: [provideHttpClient(), provideHttpClientTesting()];
-
 describe('DepartmentList', () => {
   let component: DepartmentList;
   let fixture: ComponentFixture<DepartmentList>;
@@ -13,6 +11,7 @@ describe('DepartmentList', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DepartmentList],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(DepartmentList);

@@ -3,8 +3,6 @@ import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
 import { Component } from '@angular/core';
 
-providers: [provideRouter([]), Router, Component];
-
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
