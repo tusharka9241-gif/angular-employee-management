@@ -34,33 +34,42 @@
   <p role="alert">{{ message }}</p>
 }
 
-<div aria-live="polite">
+<!-- Always in the page, so the loading and result messages are announced reliably. -->
+<div role="status">
   @if (store.state(); as vm) {
     @if (vm.status === 'loading') {
       <p>Loading…</p>
-    } @else if (vm.status === 'error') {
-      <p role="alert">{{ vm.message }}</p>
-    } @else {
-      @if (vm.data.length === 0) {
-        <p>No employees found.</p>
-      } @else {
-        <p>Showing {{ store.count() }} employee(s)</p>
-        <ul>
-          @for (e of vm.data; track e.id) {
-            <li>
-              <a [routerLink]="['/employees', e.id]">{{ e.name }}</a> — {{ e.email }} ({{
-                e.status
-              }})
-              @if (auth.isAdmin()) {
-                <a [routerLink]="['/employees', e.id, 'edit']">Edit</a>
-                <button type="button" (click)="remove(e)" [disabled]="deletingId() !== null">
-                  {{ deletingId() === e.id ? 'Deleting…' : 'Delete' }}
-                </button>
-              }
-            </li>
-          }
-        </ul>
-      }
+    } @else if (vm.status === 'success') {
+      <p>
+        {{
+          vm.data.length === 0 ? 'No employees found.' : 'Showing ' + store.count() + ' employee(s)'
+        }}
+      </p>
     }
   }
 </div>
+
+@if (store.state(); as vm) {
+  @if (vm.status === 'error') {
+    <p role="alert">{{ vm.message }}</p>
+  } @else if (vm.status === 'success' && vm.data.length > 0) {
+    <ul>
+      @for (e of vm.data; track e.id) {
+        <li>
+          <a [routerLink]="['/employees', e.id]">{{ e.name }}</a> — {{ e.email }} ({{ e.status }})
+          @if (auth.isAdmin()) {
+            <a [routerLink]="['/employees', e.id, 'edit']" [attr.aria-label]="'Edit ' + e.name">Edit</a>
+            <button
+              type="button"
+              (click)="remove(e)"
+              [disabled]="deletingId() !== null"
+              [attr.aria-label]="(deletingId() === e.id ? 'Deleting ' : 'Delete ') + e.name"
+            >
+              {{ deletingId() === e.id ? 'Deleting…' : 'Delete' }}
+            </button>
+          }
+        </li>
+      }
+    </ul>
+  }
+}
