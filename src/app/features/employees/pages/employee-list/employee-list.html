@@ -58,7 +58,9 @@
         <li>
           <a [routerLink]="['/employees', e.id]">{{ e.name }}</a> — {{ e.email }} ({{ e.status }})
           @if (auth.isAdmin()) {
-            <a [routerLink]="['/employees', e.id, 'edit']" [attr.aria-label]="'Edit ' + e.name">Edit</a>
+            <a [routerLink]="['/employees', e.id, 'edit']" [attr.aria-label]="'Edit ' + e.name"
+              >Edit</a
+            >
             <button
               type="button"
               (click)="remove(e)"

@@ -52,7 +52,11 @@ async function setup(options: { url?: string; doubles?: Doubles } = {}) {
     providers: [
       provideRouter([
         { path: 'employees/new', component: EmployeeForm },
-        { path: 'employees/:id/edit', component: EmployeeForm, resolve: { employee: () => existing } },
+        {
+          path: 'employees/:id/edit',
+          component: EmployeeForm,
+          resolve: { employee: () => existing },
+        },
         { path: 'employees', component: ListStub },
       ]),
       { provide: EmployeeService, useValue: doubles.employees },
@@ -132,7 +136,10 @@ describe('EmployeeForm: saving a new employee', () => {
   it('shows the error and lets the user try again when saving fails', async () => {
     const doubles = createDoubles();
     doubles.employees.create.mockReturnValue(
-      throwError(() => ({ status: 500, message: 'The server had a problem. Please try again later.' })),
+      throwError(() => ({
+        status: 500,
+        message: 'The server had a problem. Please try again later.',
+      })),
     );
     const { component, element, harness, store, router } = await setup({ doubles });
     fillValid(component);
@@ -140,7 +147,9 @@ describe('EmployeeForm: saving a new employee', () => {
     submit(element);
     await harness.fixture.whenStable();
 
-    expect(element.querySelector('p[role="alert"]')?.textContent).toContain('The server had a problem');
+    expect(element.querySelector('p[role="alert"]')?.textContent).toContain(
+      'The server had a problem',
+    );
     expect(element.querySelector('button[type="submit"]')?.hasAttribute('disabled')).toBe(false);
     expect(store.reload).not.toHaveBeenCalled();
     expect(router.url).toBe('/employees/new');

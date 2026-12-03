@@ -2,7 +2,9 @@ import { isDepartment, toDepartments } from './department.mapper';
 
 describe('toDepartments', () => {
   it('accepts a list of valid departments', () => {
-    expect(toDepartments([{ id: 1, name: 'Engineering' }])).toEqual([{ id: 1, name: 'Engineering' }]);
+    expect(toDepartments([{ id: 1, name: 'Engineering' }])).toEqual([
+      { id: 1, name: 'Engineering' },
+    ]);
   });
 
   it('drops properties it does not know', () => {

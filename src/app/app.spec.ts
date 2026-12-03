@@ -24,7 +24,12 @@ class Stub {}
 describe('App navigation focus', () => {
   it('moves focus to the main region after the user navigates', async () => {
     TestBed.configureTestingModule({
-      providers: [provideRouter([{ path: '', component: Stub }, { path: 'a', component: Stub }])],
+      providers: [
+        provideRouter([
+          { path: '', component: Stub },
+          { path: 'a', component: Stub },
+        ]),
+      ],
     });
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);

@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
 import { authMatchGuard } from './core/guards/auth.guard';
 
-const statusPage = () => import('./features/status/status-page/status-page').then((m) => m.StatusPage);
+const statusPage = () =>
+  import('./features/status/status-page/status-page').then((m) => m.StatusPage);
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'employees' },

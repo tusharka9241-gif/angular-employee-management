@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core'; import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
@@ -182,7 +190,14 @@ export class EmployeeForm implements HasUnsavedChanges {
   // land on the problem instead of staying on the Save button.
   private focusFirstProblem(): void {
     const controls = this.form.controls;
-    const order: FieldName[] = ['name', 'email', 'departmentId', 'salary', 'status', 'inactiveReason'];
+    const order: FieldName[] = [
+      'name',
+      'email',
+      'departmentId',
+      'salary',
+      'status',
+      'inactiveReason',
+    ];
     const target =
       order.find((name) => controls[name].invalid) ?? (this.form.errors ? 'salary' : null);
     if (target) this.host.nativeElement.querySelector<HTMLElement>(`#${target}`)?.focus();
